@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Offline Freelancer Hourly Rate &amp; Project Pricing Calculator | 自由职业者时薪与项目报价计算器</title>
+  <meta name="description" content="Calculate your real minimum freelance hourly rate, day rate, and fixed-price project quote after taxes, unpaid admin hours, vacation weeks, software overhead, and PayPal/Wise fees. 100% offline.">
+  <meta name="keywords" content="freelance hourly rate calculator, consultant day rate calculator, project pricing estimator offline, contractor salary to hourly rate, 自由职业者时薪计算器, 外包项目报价计算">
+  <meta property="og:title" content="Freelancer Hourly Rate &amp; Project Pricing Calculator (100% Offline)">
+  <meta property="og:description" content="Turn your target annual take-home income into exact hourly, daily, and fixed-project rates after tax &amp; overhead.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://creekyank.github.io/freelance-rate-pricing-calculator/">
+  <link rel="canonical" href="https://creekyank.github.io/freelance-rate-pricing-calculator/">
+  <style>
+    :root { --bg:#0b1120; --panel:#111827; --panel2:#0f172a; --border:#1f2937; --ink:#f8fafc; --muted:#94a3b8; --blue:#38bdf8; --accent:#2563eb; --green:#34d399; --amber:#fbbf24; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif; background:var(--bg); color:var(--ink); line-height:1.5; }
+    .wrap { max-width:1020px; margin:0 auto; padding:20px 16px 48px; }
+    header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px; }
+    h1 { margin:0; font-size:21px; }
+    .sub { color:var(--muted); font-size:13px; margin-top:3px; }
+    .layout { display:grid; grid-template-columns:1.1fr 1fr; gap:16px; margin-bottom:16px; }
+    @media (max-width:780px) { .layout { grid-template-columns:1fr; } }
+    .card { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:16px; }
+    .card h2 { margin:0 0 12px; font-size:15.5px; color:var(--blue); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; }
+    label { display:block; font-size:12px; color:var(--muted); margin-bottom:4px; font-weight:600; }
+    input { width:100%; background:#020617; color:#e2e8f0; border:1px solid #1e293b; border-radius:8px; padding:8px 10px; font-size:14px; }
+    .kpis { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .kpi { background:var(--panel2); border:1px solid var(--border); border-radius:10px; padding:12px; }
+    .kpi .l { font-size:12px; color:var(--muted); }
+    .kpi .v { font-size:22px; font-weight:800; color:var(--green); margin-top:3px; }
+    .btn { display:inline-flex; align-items:center; gap:6px; padding:7px 13px; border-radius:8px; border:1px solid #334155; background:var(--panel2); color:var(--ink); font-size:13px; font-weight:600; cursor:pointer; text-decoration:none; }
+    .btn-primary { background:var(--accent); border-color:#3b82f6; color:#fff; }
+    .btn-kofi { background:#e11d48; border-color:#fb7185; color:#fff; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Freelancer Hourly Rate &amp; Project Pricing Calculator</h1>
+        <div class="sub">Calculate true billable hourly rate, day rate, and 50%-deposit project quotes after taxes &amp; non-billable time</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn" href="https://creekyank.github.io/bilingual-invoice-studio/">Create Quote PDF</a>
+        <a class="btn btn-kofi" href="https://ko-fi.com/creekyank" target="_blank" rel="noopener">Support on Ko-fi</a>
+      </div>
+    </header>
+
+    <div class="layout">
+      <div class="card">
+        <h2>1. Income &amp; Schedule Assumptions</h2>
+        <div class="grid">
+          <div><label>Target Annual Net Income ($)</label><input id="net-yr" type="number" value="75000" oninput="calc()"></div>
+          <div><label>Annual Business Overhead ($)</label><input id="overhead" type="number" value="4800" oninput="calc()"></div>
+          <div><label>Effective Tax Rate (%)</label><input id="tax" type="number" value="22" oninput="calc()"></div>
+          <div><label>Payment / FX Fees (%)</label><input id="fee" type="number" value="3.5" oninput="calc()"></div>
+          <div><label>Working Weeks / Year</label><input id="weeks" type="number" value="46" oninput="calc()"></div>
+          <div><label>Billable Hours / Week</label><input id="hrs-wk" type="number" value="25" oninput="calc()"></div>
+          <div><label>Project Estimated Hours</label><input id="proj-hrs" type="number" value="20" oninput="calc()"></div>
+          <div><label>Scope Risk Buffer (%)</label><input id="buf" type="number" value="15" oninput="calc()"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2. Recommended Rates &amp; Project Quote</h2>
+        <div class="kpis">
+          <div class="kpi"><div class="l">Min Billable Hourly Rate</div><div class="v" id="r-hr">$0</div></div>
+          <div class="kpi"><div class="l">Day Rate (7h Billable)</div><div class="v" id="r-day">$0</div></div>
+          <div class="kpi"><div class="l">Required Annual Gross</div><div class="v" style="color:var(--blue);" id="r-gross">$0</div></div>
+          <div class="kpi"><div class="l">Annual Billable Hours</div><div class="v" style="color:var(--blue);" id="r-hrs">0h</div></div>
+          <div class="kpi"><div class="l">Fixed Project Quote</div><div class="v" style="color:var(--amber);" id="r-proj">$0</div></div>
+          <div class="kpi"><div class="l">50% Upfront Deposit</div><div class="v" id="r-dep">$0</div></div>
+        </div>
+        <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn btn-primary" href="https://creekyank.github.io/bilingual-invoice-studio/">Generate Bilingual Invoice / Quote →</a>
+          <a class="btn" href="https://ko-fi.com/s/dfa299eb13" target="_blank" rel="noopener">Get Offline Invoice Pack ($5+)</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function calc() {
+      const g = id => Math.max(0, parseFloat(document.getElementById(id).value) || 0);
+      const netYr = g("net-yr"), overhead = g("overhead");
+      const tax = Math.min(80, g("tax")) / 100, fee = Math.min(30, g("fee")) / 100;
+      const weeks = Math.max(1, g("weeks")), hrsWk = Math.max(1, g("hrs-wk"));
+      const projHrs = g("proj-hrs"), buf = g("buf") / 100;
+
+      const beforeTax = netYr / (1 - tax);
+      const grossNeeded = (beforeTax + overhead) / (1 - fee);
+      const billableHrs = weeks * hrsWk;
+      const hrRate = grossNeeded / billableHrs;
+      const dayRate = hrRate * 7;
+      const projQuote = hrRate * projHrs * (1 + buf);
+
+      document.getElementById("r-hr").textContent = `$${Math.ceil(hrRate)}/hr`;
+      document.getElementById("r-day").textContent = `$${Math.ceil(dayRate)}/day`;
+      document.getElementById("r-gross").textContent = `$${Math.round(grossNeeded).toLocaleString()}`;
+      document.getElementById("r-hrs").textContent = `${Math.round(billableHrs)}h`;
+      document.getElementById("r-proj").textContent = `$${Math.ceil(projQuote).toLocaleString()}`;
+      document.getElementById("r-dep").textContent = `$${Math.ceil(projQuote * 0.5).toLocaleString()}`;
+    }
+    calc();
+  </script>
+</body>
+</html>
